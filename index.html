@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Borja Corral — Desarrollador de Aplicaciones Multiplataforma</title>
+  <meta name="description" content="Portfolio de Borja Corral, Técnico Superior DAM con experiencia Erasmus+ en Dublín, Irlanda." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --crimson: #7a2a3c;
+      --crimson-light: #a83d54;
+      --crimson-pale: #fdf0f2;
+      --crimson-border: #e0b0bb;
+      --bg: #faf9f7;
+      --surface: #fff;
+      --text: #1a1a1a;
+      --muted: #6b6b6b;
+      --subtle: #f2f0ed;
+      --radius: 12px;
+      --radius-sm: 7px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 48px;
+      background: rgba(250,249,247,0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 0.5px solid var(--crimson-border);
+    }
+
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 17px;
+      color: var(--crimson);
+      letter-spacing: -0.5px;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 400;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--crimson); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 48px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -120px; right: -120px;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(122,42,60,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -80px;
+      width: 360px; height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(122,42,60,0.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--crimson-pale);
+      border: 0.5px solid var(--crimson-border);
+      color: var(--crimson);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 28px;
+    }
+
+    .hero-tag .dot-pulse {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--crimson);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(48px, 7vw, 80px);
+      line-height: 1.0;
+      letter-spacing: -2px;
+      color: var(--text);
+      margin-bottom: 24px;
+    }
+
+    .hero h1 span { color: var(--crimson); }
+
+    .hero-desc {
+      font-size: 18px;
+      font-weight: 300;
+      color: var(--muted);
+      max-width: 560px;
+      margin-bottom: 36px;
+      line-height: 1.65;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--crimson);
+      color: #fff;
+      padding: 13px 26px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover { background: var(--crimson-light); transform: translateY(-1px); }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 0.5px solid var(--crimson-border);
+      color: var(--crimson);
+      padding: 13px 26px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      background: transparent;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-outline:hover { background: var(--crimson-pale); transform: translateY(-1px); }
+
+    /* SECTIONS */
+    section { padding: 100px 48px; }
+
+    .section-inner { max-width: 900px; margin: 0 auto; }
+
+    .section-label {
+      font-family: 'Syne', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(28px, 4vw, 40px);
+      letter-spacing: -1px;
+      line-height: 1.1;
+      margin-bottom: 48px;
+      color: var(--text);
+    }
+
+    /* SOBRE MÍ */
+    #sobre { background: var(--surface); }
+
+    .sobre-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .sobre-text p {
+      font-size: 16px;
+      color: var(--muted);
+      margin-bottom: 16px;
+      line-height: 1.75;
+    }
+
+    .sobre-text p strong { color: var(--text); font-weight: 500; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .stat-card {
+      background: var(--subtle);
+      border-radius: var(--radius);
+      padding: 20px;
+      border: 0.5px solid var(--crimson-border);
+    }
+
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--crimson);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* EXPERIENCIA */
+    #experiencia { background: var(--bg); }
+
+    .exp-timeline { display: flex; flex-direction: column; gap: 0; }
+
+    .exp-card {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 32px;
+      padding: 32px 0;
+      border-bottom: 0.5px solid var(--crimson-border);
+    }
+
+    .exp-card:last-child { border-bottom: none; }
+
+    .exp-left { padding-top: 4px; }
+
+    .exp-date {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--crimson);
+      margin-bottom: 4px;
+    }
+
+    .exp-loc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .exp-right {}
+
+    .exp-company {
+      font-family: 'Syne', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .exp-role {
+      font-size: 14px;
+      color: var(--crimson);
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+
+    .exp-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #003399;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    .exp-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .exp-bullets li {
+      font-size: 14px;
+      color: var(--muted);
+      padding-left: 16px;
+      position: relative;
+      line-height: 1.55;
+    }
+
+    .exp-bullets li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--crimson-border);
+      font-size: 12px;
+      top: 2px;
+    }
+
+    .exp-bullets li strong { color: var(--text); font-weight: 500; }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 20px;
+      border: 0.5px solid var(--crimson-border);
+      color: var(--crimson);
+      background: var(--crimson-pale);
+    }
+
+    /* SKILLS */
+    #skills { background: var(--surface); }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .skill-group {
+      background: var(--subtle);
+      border-radius: var(--radius);
+      padding: 24px;
+      border: 0.5px solid var(--crimson-border);
+    }
+
+    .skill-group-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--crimson);
+      margin-bottom: 14px;
+      letter-spacing: 0.5px;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .skill-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .skill-name {
+      font-size: 13px;
+      color: var(--text);
+      font-weight: 400;
+    }
+
+    .skill-bar-bg {
+      height: 3px;
+      background: var(--crimson-border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .skill-bar-fill {
+      height: 100%;
+      background: var(--crimson);
+      border-radius: 4px;
+    }
+
+    /* ESTUDIOS */
+    #estudios { background: var(--bg); }
+
+    .edu-grid { display: flex; flex-direction: column; gap: 0; }
+
+    .edu-card {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 32px;
+      padding: 28px 0;
+      border-bottom: 0.5px solid var(--crimson-border);
+    }
+
+    .edu-card:last-child { border-bottom: none; }
+
+    .edu-year {
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--crimson);
+      padding-top: 4px;
+    }
+
+    .edu-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .edu-inst {
+      font-size: 13px;
+      color: var(--crimson);
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .edu-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* CONTACTO */
+    #contacto {
+      background: var(--crimson);
+      color: #fff;
+      text-align: center;
+    }
+
+    #contacto .section-label { color: rgba(255,255,255,0.5); }
+    #contacto .section-title { color: #fff; }
+
+    .contact-desc {
+      font-size: 17px;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 40px;
+      font-weight: 300;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.12);
+      border: 0.5px solid rgba(255,255,255,0.3);
+      color: #fff;
+      padding: 13px 22px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .contact-btn:hover { background: rgba(255,255,255,0.22); }
+
+    .contact-email {
+      font-family: 'Syne', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255,255,255,0.3);
+      padding-bottom: 3px;
+      transition: border-color 0.2s;
+    }
+
+    .contact-email:hover { border-color: #fff; }
+
+    /* FOOTER */
+    footer {
+      background: #5a1e2c;
+      color: rgba(255,255,255,0.4);
+      text-align: center;
+      font-size: 12px;
+      padding: 20px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 16px 20px; }
+      .nav-links { gap: 16px; }
+      .hero { padding: 100px 20px 60px; }
+      section { padding: 70px 20px; }
+      .sobre-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .exp-card, .edu-card { grid-template-columns: 1fr; gap: 8px; }
+    }
+
+    /* ANIMATIONS */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#" class="nav-logo">BC.</a>
+    <ul class="nav-links">
+      <li><a href="#sobre">Sobre mí</a></li>
+      <li><a href="#experiencia">Experiencia</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#estudios">Estudios</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-inner">
+      <div class="hero-tag">
+        <div class="dot-pulse"></div>
+        Disponible para trabajar
+      </div>
+      <h1>Borja<br><span>Corral.</span></h1>
+      <p class="hero-desc">Técnico Superior en DAM con experiencia real en producción. He desarrollado en una empresa tecnológica en <strong>Dublín, Irlanda</strong> gracias a Erasmus+.</p>
+      <div class="hero-ctas">
+        <a href="#experiencia" class="btn-primary">Ver experiencia →</a>
+        <a href="https://github.com/RTNova" target="_blank" class="btn-outline">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.4.6.1.82-.26.82-.58v-2.02c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.13 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.21.69.82.57C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub
+        </a>
+        <a href="https://www.linkedin.com/in/borja-corral-p%C3%A9rez-080811317/" target="_blank" class="btn-outline">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.44-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM3.56 20.45h3.56V9H3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45C23.2 24 24 23.23 24 22.28V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE MÍ -->
+  <section id="sobre">
+    <div class="section-inner">
+      <div class="section-label">Sobre mí</div>
+      <h2 class="section-title">Quién soy</h2>
+      <div class="sobre-grid">
+        <div class="sobre-text">
+          <p>Soy <strong>Borja Corral</strong>, desarrollador de aplicaciones con base sólida en Java, Python y tecnologías web. Me gusta el código limpio, las soluciones bien pensadas y seguir aprendiendo.</p>
+          <p>En 2026 tuve la oportunidad de trabajar en <strong>Dublín (Irlanda)</strong> gracias al programa Erasmus+, donde formé parte del equipo de desarrollo de VSWare (Visma), una empresa tecnológica del sector educativo. Esa experiencia me dio perspectiva real de lo que es trabajar en producción.</p>
+          <p>Además de la informática, tengo curiosidad por la astronomía — en 2018 participé en el descubrimiento de una <strong>estrella variable</strong>.</p>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-num">2</div>
+            <div class="stat-label">Prácticas profesionales completadas</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">IE</div>
+            <div class="stat-label">Experiencia internacional en Irlanda</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">6+</div>
+            <div class="stat-label">Tecnologías y lenguajes dominados</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">B2+</div>
+            <div class="stat-label">Nivel de inglés en entorno profesional</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCIA -->
+  <section id="experiencia">
+    <div class="section-inner">
+      <div class="section-label">Trayectoria</div>
+      <h2 class="section-title">Experiencia</h2>
+      <div class="exp-timeline">
+
+        <div class="exp-card fade-in">
+          <div class="exp-left">
+            <div class="exp-date">Feb – May 2026</div>
+            <div class="exp-loc">Dublín, Irlanda<br>Presencial</div>
+          </div>
+          <div class="exp-right">
+            <div class="exp-company">VSWare / Visma <span class="exp-badge">★ Erasmus+</span></div>
+            <div class="exp-role">Desarrollador en prácticas — IT Systems</div>
+            <ul class="exp-bullets">
+              <li><strong>Migración NPS:</strong> lideré el cambio del sistema de satisfacción de usuarios de InMoment a Survicate, implementando Net Promoter Score para mejorar la personalización y analítica de producto.</li>
+              <li><strong>Resolución de tickets:</strong> corregí bugs de UI y backend en producción en la plataforma educativa SchoolThings, mejorando su estabilidad.</li>
+              <li><strong>Bases de datos relacionales:</strong> diseñé funcionalidades de gestión de datos eficientes y seguras.</li>
+              <li><strong>Herramientas enterprise:</strong> uso diario de Jira, Atlassian, Slack, Survicate e InMoment en equipo profesional.</li>
+              <li><strong>Colaboración internacional:</strong> reuniones con partners externos en inglés para coordinar actualizaciones y nuevas funcionalidades.</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">JavaScript</span><span class="tag">SQL</span><span class="tag">HTML/CSS</span><span class="tag">Jira</span><span class="tag">Survicate</span><span class="tag">NPS</span><span class="tag">Atlassian</span><span class="tag">Slack</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-card fade-in">
+          <div class="exp-left">
+            <div class="exp-date">2025</div>
+            <div class="exp-loc">España</div>
+          </div>
+          <div class="exp-right">
+            <div class="exp-company">IDETIC</div>
+            <div class="exp-role">Desarrollador en prácticas</div>
+            <ul class="exp-bullets">
+              <li><strong>Machine Learning:</strong> entrenamiento de modelos de IA con Pandas y scikit-learn.</li>
+              <li><strong>Automatización:</strong> script de difusión de correos electrónicos con Python.</li>
+              <li>Desarrollo de páginas web con HTML y CSS.</li>
+            </ul>
+            <div class="tags">
+              <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">scikit-learn</span><span class="tag">HTML/CSS</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-inner">
+      <div class="section-label">Tecnologías</div>
+      <h2 class="section-title">Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-group fade-in">
+          <div class="skill-group-title">Lenguajes</div>
+          <div class="skill-list">
+            <div class="skill-row"><div class="skill-name">Java / Kotlin</div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:75%"></div></div></div>
+            <div class="skill-row"><div class="skill-name">Python</div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:65%"></div></div></div>
+            <div class="skill-row"><div class="skill-name">JavaScript</div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:70%"></div></div></div>
+            <div class="skill-row"><div class="skill-name">PHP / SQL</div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:60%"></div></div></div>
+          </div>
+        </div>
+        <div class="skill-group fade-in">
+          <div class="skill-group-title">Web & Frontend</div>
+          <div class="skill-list">
+            <div class="skill-row"><div class="skill-name">HTML5</div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:80%"></div></div></div>
+            <div class="skill-row"><div class="skill-name">CSS3</div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:78%"></div></div></div>
+            <div class="skill-row"><div class="skill-name">Git / GitHub</div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:72%"></div></div></div>
+          </div>
+        </div>
+        <div class="skill-group fade-in">
+          <div class="skill-group-title">Herramientas & IA</div>
+          <div class="skill-list">
+            <div class="skill-row"><div class="skill-name">Jira / Atlassian</div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:70%"></div></div></div>
+            <div class="skill-row"><div class="skill-name">Pandas / scikit-learn</div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:60%"></div></div></div>
+            <div class="skill-row"><div class="skill-name">Survicate / NPS</div><div class="skill-bar-bg"><div class="skill-bar-fill" style="width:65%"></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESTUDIOS -->
+  <section id="estudios">
+    <div class="section-inner">
+      <div class="section-label">Formación</div>
+      <h2 class="section-title">Estudios</h2>
+      <div class="edu-grid">
+        <div class="edu-card fade-in">
+          <div class="edu-year">2024</div>
+          <div>
+            <div class="edu-name">CFGS Desarrollo de Aplicaciones Multiplataforma</div>
+            <div class="edu-inst">Grado Superior · España</div>
+            <div class="edu-desc">Desarrollo de aplicaciones con Java, PHP y bases de datos. Programación, diseño de interfaces y gestión de proyectos informáticos. Incluye módulo de FCT con prácticas Erasmus+.</div>
+            <div class="tags" style="margin-top:12px;"><span class="tag">Java</span><span class="tag">Kotlin</span><span class="tag">PHP</span><span class="tag">SQL</span><span class="tag">CSS</span><span class="tag">HTML</span></div>
+          </div>
+        </div>
+        <div class="edu-card fade-in">
+          <div class="edu-year">2018</div>
+          <div>
+            <div class="edu-name">Proyecto educativo: Caracterización de estrellas variables</div>
+            <div class="edu-inst">Reconocimiento científico</div>
+            <div class="edu-desc">Descubrimiento de la estrella variable GSC 05063-00753 como parte de un proyecto de investigación educativa en astronomía.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <div class="section-inner">
+      <div class="section-label">¿Hablamos?</div>
+      <h2 class="section-title" style="margin-bottom:16px;">Contacto</h2>
+      <p class="contact-desc">Estoy buscando nuevas oportunidades. Si tienes un proyecto o quieres hablar, escríbeme.</p>
+      <div style="margin-bottom:32px;">
+        <a href="mailto:borjapeco@gmail.com" class="contact-email">borjapeco@gmail.com</a>
+      </div>
+      <div class="contact-links">
+        <a href="https://github.com/RTNova" target="_blank" class="contact-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.4.6.1.82-.26.82-.58v-2.02c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.13 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.21.69.82.57C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          github.com/RTNova
+        </a>
+        <a href="https://www.linkedin.com/in/borja-corral-p%C3%A9rez-080811317/" target="_blank" class="contact-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.44-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM3.56 20.45h3.56V9H3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45C23.2 24 23.2 24 22.22 24z"/></svg>
+          LinkedIn
+        </a>
+        <a href="tel:601392807" class="contact-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.39 2 2 0 0 1 3.59 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.73a16 16 0 0 0 6.29 6.29l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          601 39 28 07
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Borja Corral · Hecho con HTML, CSS y ganas
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
